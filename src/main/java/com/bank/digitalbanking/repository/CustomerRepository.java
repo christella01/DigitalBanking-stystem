@@ -1,0 +1,10 @@
+package com.bank.digitalbanking.repository;
+
+import com.bank.digitalbanking.entity.Customer;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface CustomerRepository extends JpaRepository<Customer, Long> {
+    Optional<Customer> findByUserEmail(String email);
+    boolean existsByNationalId(String nationalId);
+}
